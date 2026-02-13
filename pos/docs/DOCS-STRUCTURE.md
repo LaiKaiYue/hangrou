@@ -1,6 +1,6 @@
 # POS 系統文件結構圖
 
-> **最後更新**：2026-02-08
+> **最後更新**：2026-02-13
 > **維護者**：Claude Code Assistant
 
 ---
@@ -12,10 +12,11 @@ pos/
 ├── prototype.html                    # 可操作原型（當前版本）
 ├── docs/                             # 技術文件目錄
 │   ├── README.md                     # 🔵 文件導覽（入口點）
-│   ├── POS-PLANNER.md                # 📋 開發規劃
-│   ├── REFACTORING-SUMMARY.md        # 🔧 重構總結
-│   ├── VUE3-MIGRATION-GUIDE.md       # 🚀 遷移指南
-│   ├── VUE3-QUICKSTART.md            # ⚡ 快速開始
+│   ├── spec.md                        # ⭐ 規格文檔（核心 - 功能需求、技術設計）
+│   ├── task.md                        # ⭐ 任務文檔（核心 - 計劃、進度）
+│   ├── REFACTORING-SUMMARY.md        # 🔧 狀態管理重構（技術深入）
+│   ├── VUE3-MIGRATION-GUIDE.md       # 🚀 Vue 3 遷移指南（技術深入）
+│   ├── VUE3-QUICKSTART.md            # ⚡ Vue 3 快速開始（參考）
 │   └── DOCS-STRUCTURE.md             # 📊 本文件（結構說明）
 └── src/                              # 未來 Vue 3 專案原始碼
     ├── components/                   # Vue 元件
@@ -82,25 +83,38 @@ graph LR
 - **用途**：文件總覽與導航入口
 - **目標讀者**：所有開發者
 - **內容**：
-  - 文件地圖
-  - 快速導航
-  - 閱讀順序建議
+  - 文件地圖（凸顯 spec 與 task 為核心）
+  - 推薦閱讀路徑（按用途分類）
   - 核心概念速覽
   - 當前進度追蹤
+  - 文件版本對照
 - **何時閱讀**：第一次接觸專案時
 
-### 📋 POS-PLANNER.md - 開發規劃
-- **用途**：完整的專案規劃文件
-- **目標讀者**：專案經理、技術負責人
+### ⭐ spec.md - 規格文檔（核心）
+- **用途**：完整的功能規格與技術設計文檔
+- **目標讀者**：技術負責人、開發者、策劃
 - **內容**：
   - 專案概述與目標
-  - 核心功能需求
-  - 技術堆疊選擇
-  - Phase 1-4 發展規劃
-  - 資料庫結構設計
-  - 開發進度追蹤
-  - 更新記錄
-- **何時閱讀**：需要了解專案全貌時
+  - 核心功能需求（點餐、結帳、出單、統計）
+  - 技術架構（Vue 3、TypeScript、Pinia）
+  - 當前架構設計（appState、StateManager、Utils）
+  - 資料結構設計（IndexedDB、訂單、統計等）
+  - UI/UX 設計規範與佈局
+  - 列印機整合規範
+  - 硬體需求清單
+- **何時閱讀**：需要了解功能規格與技術設計時
+
+### ⭐ task.md - 任務文檔（核心）
+- **用途**：開發計劃、任務分解與進度管理
+- **目標讀者**：項目經理、計劃社（PM）、開發者
+- **內容**：
+  - Phase 1-4 開發計劃（實際週數、任務清單）
+  - Vue 3 轉換完整步驟與範例
+  - 高優先級待辦事項（列印機整合等）
+  - 已完成功能列表（Phase 1-2）
+  - 成功指標與 KPI
+  - 下一步行動與資源連結
+- **何時閱讀**：需要了解開發進度、任務優先級時，或直接開始開發
 
 ### 🔧 REFACTORING-SUMMARY.md - 重構總結
 - **用途**：狀態管理重構的詳細說明
@@ -153,34 +167,37 @@ graph LR
 
 ## 🎯 使用情境建議
 
-### 情境 1：新加入開發者
+### 情境 1：新加入開發者（完整路線，需 1-2 小時）
 ```
-1. 閱讀 README.md 了解文件結構
-2. 閱讀 POS-PLANNER.md 了解專案全貌
-3. 閱讀 REFACTORING-SUMMARY.md 理解架構
-4. 測試 prototype.html 熟悉功能
-5. 閱讀 VUE3-MIGRATION-GUIDE.md 準備開發
-```
-
-### 情境 2：準備轉換 Vue 3
-```
-1. 閱讀 REFACTORING-SUMMARY.md 理解現有架構
-2. 閱讀 VUE3-MIGRATION-GUIDE.md 了解對照關係
-3. 閱讀 VUE3-QUICKSTART.md 建立專案
-4. 參考 prototype.html 實作
+1. 閱讀 README.md 了解文件結構（10 分鐘）
+2. 速讀 spec.md 了解功能規格（20 分鐘）
+3. 速讀 task.md 了解開發進度（20 分鐘）
+4. 測試 prototype.html 熟悉功能（30 分鐘）
+5. 詳讀 VUE3-QUICKSTART.md 準備開發（30 分鐘）
+6. 參考 VUE3-MIGRATION-GUIDE.md 開始轉換（深入）
+7. 參考 REFACTORING-SUMMARY.md 了解架構（技術深入）
 ```
 
-### 情境 3：只想了解重構
+### 情境 2：想快速上手（精簡路線，需 1 小時）
 ```
-1. 閱讀 REFACTORING-SUMMARY.md（主文件）
-2. 參考 VUE3-MIGRATION-GUIDE.md 的對照範例（選讀）
+1. 速讀 spec.md 了解功能（30 分鐘）
+2. 速讀 task.md 了解進度（20 分鐘）
+3. 閱讀 VUE3-QUICKSTART.md 建立專案（1 小時）
 ```
 
-### 情境 4：專案管理
+### 情境 3：項目經理（管理路線）
 ```
-1. 閱讀 README.md 查看進度
-2. 閱讀 POS-PLANNER.md 了解規劃
-3. 查看 prototype.html 測試功能
+1. 閱讀 spec.md 了解功能規格詳細（20 分鐘）
+2. 詳讀 task.md 了解開發計劃與成功指標（30 分鐘）
+3. 測試 prototype.html 驗證現有功能（30 分鐘）
+4. 參考 DOCS-STRUCTURE.md 了解文件體系（10 分鐘）
+```
+
+### 情境 4：研究底層技術架構（深入路線）
+```
+1. 詳讀 REFACTORING-SUMMARY.md 理解狀態管理（30 分鐘）
+2. 詳讀 VUE3-MIGRATION-GUIDE.md 代碼轉換對照（1 小時）
+3. 參考 spec.md 理解各元件的設計（20 分鐘）
 ```
 
 ---
@@ -189,12 +206,13 @@ graph LR
 
 | 文件 | 狀態 | 版本 | 最後更新 | 優先級 |
 |------|------|------|----------|--------|
-| README.md | ✅ 完成 | v1.0 | 2026-02-08 | 高 |
-| POS-PLANNER.md | ✅ 完成 | v5.1 | 2026-02-08 | 高 |
-| REFACTORING-SUMMARY.md | ✅ 完成 | v1.0 | 2026-02-08 | 高 |
-| VUE3-MIGRATION-GUIDE.md | ✅ 完成 | v1.0 | 2026-02-08 | 高 |
-| VUE3-QUICKSTART.md | ✅ 完成 | v1.0 | 2026-02-08 | 中 |
-| DOCS-STRUCTURE.md | ✅ 完成 | v1.0 | 2026-02-08 | 低 |
+| README.md | ✅ 完成 | v2.0 | 2026-02-13 | 🌟 核心 |
+| spec.md | ✅ 完成 | v1.0 | 2026-02-10 | 🌟 核心 |
+| task.md | ✅ 完成 | v1.0 | 2026-02-10 | 🌟 核心 |
+| REFACTORING-SUMMARY.md | ✅ 完成 | v1.0 | 2026-02-08 | 📚 深入 |
+| VUE3-MIGRATION-GUIDE.md | ✅ 完成 | v1.0 | 2026-02-08 | 📚 深入 |
+| VUE3-QUICKSTART.md | ✅ 完成 | v1.0 | 2026-02-08 | 📖 參考 |
+| DOCS-STRUCTURE.md | ✅ 完成 | v2.0 | 2026-02-13 | 📖 參考 |
 
 ---
 
@@ -254,24 +272,45 @@ graph LR
 
 ## 🔍 快速查找
 
-### 按主題查找
+### 按開發階段查找
 
-**想了解...**
-- 專案規劃 → [POS-PLANNER.md](./POS-PLANNER.md)
-- 重構內容 → [REFACTORING-SUMMARY.md](./REFACTORING-SUMMARY.md)
-- Vue 3 轉換 → [VUE3-MIGRATION-GUIDE.md](./VUE3-MIGRATION-GUIDE.md)
-- 建立專案 → [VUE3-QUICKSTART.md](./VUE3-QUICKSTART.md)
-- 文件導覽 → [README.md](./README.md)
+**Phase 1 核心功能**
+- 功能需求 → [spec.md #核心功能需求](./spec.md#核心功能需求)
+- 開發計劃 → [task.md #phase-1-開發計劃](./task.md#phase-1-開發計劃)
+- 完成狀況 → [task.md #已完成功能](./task.md#已完成功能)
 
-**想查找...**
-- appState 結構 → [REFACTORING-SUMMARY.md #appState-結構](./REFACTORING-SUMMARY.md#appstate-結構)
-- StateManager API → [REFACTORING-SUMMARY.md #statemanager-速查表](./REFACTORING-SUMMARY.md#statemanager-速查表)
-- Pinia Store 設計 → [VUE3-MIGRATION-GUIDE.md #phase-2狀態管理轉換](./VUE3-MIGRATION-GUIDE.md#phase-2狀態管理轉換)
-- 元件拆分 → [VUE3-MIGRATION-GUIDE.md #phase-3元件化拆分](./VUE3-MIGRATION-GUIDE.md#phase-3元件化拆分)
+**技術設計**
+- 架構設計 → [spec.md #技術架構](./spec.md#技術架構)
+- 資料結構 → [spec.md #資料結構設計](./spec.md#資料結構設計)
+- 硬體需求 → [spec.md #硬體需求](./spec.md#硬體需求)
+
+**Vue 3 轉換**
+- 轉換步驟 → [task.md #vue-3-轉換步驟](./task.md#vue-3-轉換步驟)
+- 轉換範例 → [VUE3-MIGRATION-GUIDE.md](./VUE3-MIGRATION-GUIDE.md)
+- 快速開始 → [VUE3-QUICKSTART.md](./VUE3-QUICKSTART.md)
+
+**深入技術**
+- appState 結構 → [spec.md #appstate-統一狀態物件](./spec.md#appstate-統一狀態物件)
+- StateManager → [REFACTORING-SUMMARY.md](./REFACTORING-SUMMARY.md)
+- Pinia Store → [VUE3-MIGRATION-GUIDE.md](./VUE3-MIGRATION-GUIDE.md)
 
 ---
 
-**文件版本**：v1.0
+**文件版本**：v2.0
 **建立日期**：2026-02-08
-**最後更新**：2026-02-08
+**最後更新**：2026-02-13
 **維護者**：Claude Code Assistant
+
+---
+
+## 更新記錄
+
+### v2.0 (2026-02-13)
+- 新增 spec.md 與 task.md 為 2 份核心文檔，呈現清晰的規格與任務分離
+- 移除 POS-PLANNER.md 的參考（內容已涵蓋於 spec.md 與 task.md）
+- 更新文件組織結構：⭐ spec 與 task 作核心，其他文檔作深入參考
+- 更新使用情境：4 種場景指引（新手、快速、經理、深入）
+- 重新評級文檔優先級：核心 → 深入 → 參考
+
+### v1.0 (2026-02-08)
+- 初版推出

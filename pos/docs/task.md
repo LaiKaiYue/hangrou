@@ -1,0 +1,657 @@
+# 夯肉 HANGROU POS 系統開發任務與進度
+
+> **版本**：v1.0  
+> **最後更新**：2026-02-10  
+> **狀態**：Phase 1 原型持續優化，準備 Vue 3 轉換
+
+---
+
+## 📋 目錄
+
+1. [Phase 1 開發計劃](#phase-1-開發計劃)
+2. [Phase 2 功能規劃](#phase-2-功能規劃)
+3. [Phase 3 功能規劃](#phase-3-功能規劃)
+4. [Phase 4 功能規劃](#phase-4-功能規劃)
+5. [Vue 3 轉換步驟](#vue-3-轉換步驟)
+6. [高優先級待辦事項](#高優先級待辦事項)
+7. [已完成功能](#已完成功能)
+8. [成功指標](#成功指標)
+
+---
+
+## Phase 1 開發計劃
+
+### 第一階段：需求確認與設計（1-2 週）
+
+#### Week 1 - 需求分析
+- [ ] 確認詳細功能需求（與實際使用者確認）
+- [ ] 繪製 UI 原型圖（Figma/Sketch）
+- [ ] 確認列印機型號和採購
+- [ ] 設計資料庫結構
+- [ ] 制定開發規範
+
+#### Week 2 - UI/UX 設計
+- [ ] UI/UX 詳細設計
+- [ ] 建立設計系統文件
+- [ ] 準備測試資料
+- [ ] 建構開發環境（Vue 3 + Vite）
+- [ ] 確認技術堆疊
+- [ ] 初始化 Vue 3 專案
+- [ ] 安裝依賴套件（Vant、Pinia、Dexie）
+
+### 第二階段：核心功能開發（4-5 週）
+
+#### Week 3-4：基礎功能
+- [ ] 專案初始化（Vue 3 + Vite）
+- [ ] 資料庫初始化（IndexedDB）
+- [ ] 基礎 UI 框架建構
+- [ ] 選單分類和菜品展示
+- [ ] 點餐功能（新增、修改、刪除）
+- [ ] 購物車/訂單列表
+
+#### Week 5-6：結帳與列印
+- [ ] 結帳介面開發
+- [ ] 付款方式選擇
+- [ ] 現金付款計算
+- [ ] 列印機整合（ESC/POS）
+- [ ] 廚房單/小票模板設計
+- [ ] 自動列印功能
+
+### 第三階段：統計與管理功能（2-3 週）
+
+#### Week 7-8：銷售統計
+- [ ] 銷售資料收集
+- [ ] 即時統計展示
+- [ ] 日報表開發
+- [ ] 週報表開發
+- [ ] 月報表開發
+- [ ] 資料視覺化圖表
+
+#### Week 9：後台管理
+- [ ] 商品管理（增刪改查）
+- [ ] 分類管理
+- [ ] 系統設定
+- [ ] 資料備份與還原功能
+- [ ] Web 版部署測試
+
+### 第四階段：測試與優化（1-2 週）
+
+#### Week 10-11：完整測試
+- [ ] 功能測試
+- [ ] 列印機測試（網路列印機）
+- [ ] 效能優化
+- [ ] 使用者體驗優化
+- [ ] iPad Safari 瀏覽器測試
+- [ ] Bug 修復
+- [ ] 真實環境測試
+
+### 第五階段：部署與培訓（1 週）
+
+#### Week 12：上線準備
+- [ ] 生產環境部署（Vercel）
+- [ ] 初始化資料庫（選單資料）
+- [ ] 列印機設定與測試
+- [ ] 員工培訓
+- [ ] 操作手冊編寫
+- [ ] 資料備份機制設定
+- [ ] 上線準備
+
+---
+
+## Phase 2 功能規劃
+
+### 中優先級功能（預計 Phase 2 實現）
+
+#### 1. 規格選擇功能
+**狀態**：✅ 已完成（2026-02-07）
+**內容**：
+- 辣度選擇：不辣、微辣、中辣、特辣
+- 對應各品項的其他規格（蔥、蒜、醬）
+- 飲料溫度、冰塊、甜度選擇
+- 統一規格快速套用功能
+- 購物車和結帳單顯示規格資訊
+
+#### 2. 品項折扣功能
+**狀態**：✅ 已完成（2026-02-08）
+**內容**：
+- 點擊品項時設定折扣
+- 快速折扣按鈕（-$10、-$20、-$50）
+- 自訂折扣金額輸入
+- 清除品項折扣功能
+- 購物車顯示品項折扣標籤
+- 結帳畫面顯示品項折扣總計
+
+#### 3. 手動折扣優化
+**狀態**：✅ 已完成（2026-02-08）
+**內容**：
+- 訂單等級的手動折扣（整單折扣）
+- 快速折扣按鈕（-$10、-$20、-$50）
+- 自訂折扣金額
+- 選擇/自訂折扣原因
+- 結帳畫面正確顯示折扣分層
+
+#### 4. 每日結帳條功能
+**狀態**：✅ 已完成（2026-02-07）
+**內容**：
+- 本日結帳統計介面
+- 營業額（原價）、折扣、實收展示
+- 完整銷售明細表格
+- 匯出結帳明細（CSV 格式）
+- 每日結帳確認與保存功能
+
+#### 5. 歷史資料查詢
+**狀態**：✅ 已完成（2026-02-07）
+**內容**：
+- 日報表：日期選擇器，查詢任意日期
+- 週報表：週選擇器，查詢任意週次
+- 月報表：月份選擇器，查詢任意月份
+- 快速切換按鈕（今日/昨日/本週/上週/本月/上月）
+- 資料從 localStorage 讀取
+
+### 後續擴展功能
+
+#### 6. 掃碼點餐
+**狀態**：未開發
+**內容**：
+- 顧客掃碼自助點餐
+- 訂單直接同步到廚房
+
+#### 7.會員系統
+**狀態**：未開發
+**內容**：
+- 會員註冊與積分
+- 會員等級與折扣
+- 儲值卡功能
+
+---
+
+## Phase 3 功能規劃
+
+### 庫存管理系統
+
+#### 1. 庫存進貨管理
+- [ ] 手動新增進貨數量
+- [ ] 記錄進貨日期和供應商
+- [ ] 進貨單位管理（串、包、公斤等）
+- [ ] 進貨價格記錄
+- [ ] 支援批次號追蹤
+
+#### 2. 自動庫存扣減
+- [ ] 銷售後自動扣減庫存
+- [ ] 根據訂單明細精確扣減
+- [ ] 支援多單位換算
+- [ ] 庫存變更日誌
+
+#### 3. 庫存預警
+- [ ] 低於安全庫量時自動提醒
+- [ ] 缺貨商品標記
+- [ ] 庫存不足時無法點餐
+- [ ] 庫存即時顯示在選單上
+
+#### 4. 庫存盤點功能
+- [ ] 定期盤點功能
+- [ ] 盤點差異報表
+- [ ] 損耗記錄
+- [ ] 庫存調整原因記錄
+
+#### 5. 庫存報表
+- [ ] 庫存總覽
+- [ ] 進銷存報表
+- [ ] 庫存周轉率分析
+- [ ] 滯銷品項識別
+- [ ] 成本分析
+
+---
+
+## Phase 4 功能規劃
+
+### 電子支付整合
+- [ ] LINE Pay 整合
+- [ ] 街口支付
+- [ ] 悠遊卡/一卡通
+- [ ] 信用卡讀卡機整合
+
+### 智慧化與自動化
+- [ ] 銷售預測（AI 分析）
+- [ ] 智慧補貨建議
+- [ ] 客戶行為分析
+- [ ] LINE 機器人（訂單通知、會員服務）
+
+### 財務報表
+- [ ] 成本分析
+- [ ] 利潤分析
+- [ ] 稅務報表
+- [ ] 財務預測
+
+---
+
+## Vue 3 轉換步驟
+
+### Step 1：建立 Vue 3 專案
+
+```bash
+cd pos
+npm create vite@latest . -- --template vue-ts
+npm install
+```
+
+### Step 2：安裝核心依賴
+
+```bash
+# 狀態管理
+npm install pinia
+
+# UI 組件庫（Vant 4）
+npm install vant@4
+
+# 路由
+npm install vue-router@4
+
+# 本地資料庫（IndexedDB Wrapper）
+npm install dexie
+
+# 工具庫
+npm install @vueuse/core
+
+# Day.js（日期處理）
+npm install dayjs
+```
+
+### Step 3：配置 Vite
+
+```typescript
+// vite.config.ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath, URL } from 'node:url'
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url))
+    }
+  },
+  server: {
+    port: 5173
+  },
+  build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+    sourcemap: false
+  }
+})
+```
+
+### Step 4：建立 Pinia Store
+
+```typescript
+// src/stores/cart.ts
+import { defineStore } from 'pinia';
+import { ref, computed } from 'vue';
+
+export const useCartStore = defineStore('cart', () => {
+  const items = ref([]);
+  const currentCategory = ref('all');
+  const orderCount = ref(1);
+
+  const total = computed(() => {
+    return items.value.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  });
+
+  const count = computed(() => {
+    return items.value.reduce((sum, item) => sum + item.quantity, 0);
+  });
+
+  function addItem(item) {
+    const existing = items.value.find(i =>
+      i.id === item.id && i.spicy === item.spicy && i.custom === item.custom
+    );
+    if (existing) {
+      existing.quantity += item.quantity;
+    } else {
+      items.value.push(item);
+    }
+  }
+
+  function removeItem(index) {
+    items.value.splice(index, 1);
+  }
+
+  function clearCart() {
+    items.value = [];
+    orderCount.value = 1;
+  }
+
+  return { items, total, count, currentCategory, orderCount, addItem, removeItem, clearCart };
+});
+```
+
+### Step 5：建立元件
+
+```typescript
+// 需要轉換的主要元件
+1. MainMenu.vue        # 主選單
+2. CartPanel.vue       # 購物車側欄
+3. CheckoutModal.vue   # 結帳彈窗
+4. SpecModal.vue       # 規格選擇彈窗
+5. ReportPage.vue      # 報表頁面
+6. SettingsPage.vue    # 系統設定
+```
+
+### Step 6：建立 IndexedDB
+
+```typescript
+// src/db/db.ts
+import Dexie, { Table } from 'dexie';
+
+class HangroDB extends Dexie {
+  menuItems!: Table;
+  orders!: Table;
+  dailyStats!: Table;
+  settings!: Table;
+  inventory!: Table;
+
+  constructor() {
+    super('HangroPOSDB');
+    this.version(2).stores({
+      menuItems: 'id, categoryId, active, price',
+      orders: 'id, orderNumber, createdAt, date',
+      dailyStats: 'date',
+      settings: 'key',
+      inventory: 'id, itemId, currentStock',
+      restockHistory: 'id, itemId, date',
+      dailyCheckout: 'date',
+      discountRules: 'id, type, itemId, categoryId'
+    });
+  }
+}
+
+export const db = new HangroDB();
+```
+
+### Step 7：專案結構
+
+```
+src/
+├── components/
+│   ├── MainMenu.vue
+│   ├── CartPanel.vue
+│   ├── CheckoutModal.vue
+│   ├── SpecModal.vue
+│   └── ReportPage.vue
+├── composables/
+│   ├── useCart.ts
+│   ├── usePrinter.ts
+│   └── useIndexedDB.ts
+├── stores/
+│   ├── cart.ts
+│   ├── discount.ts
+│   ├── business.ts
+│   └── spec.ts
+├── views/
+│   ├── Home.vue
+│   └── Reports.vue
+├── router/
+│   └── index.ts
+├── db/
+│   └── db.ts
+├── utils/
+│   ├── formatters.ts
+│   ├── validators.ts
+│   └── constants.ts
+├── App.vue
+└── main.ts
+```
+
+---
+
+## 高優先級待辦事項
+
+### 🔴 Phase 1 缺失功能
+
+#### 1. 列印機整合功能（出單系統）⭐⭐⭐⭐⭐
+
+**狀態**：待開發  
+**優先級**：最高（Phase 1 核心功能缺失）  
+**影響**：無法自動列印廚房單和客戶小票
+
+**任務細節**：
+
+##### 研究與準備
+- [ ] 調查 ESC/POS 協定規範
+- [ ] 確認目標列印機型號（Epson TM-m30II 或 XPrinter XP-Q800F）
+- [ ] 研究網路列印機連接方式（TCP/IP）
+- [ ] 測試列印機與 iPad 的網路連通性
+
+##### 廚房單列印功能
+- [ ] 設計廚房單格式
+- [ ] 實作 ESC/POS 命令格式化
+- [ ] 實作網路列印發送功能
+- [ ] 測試列印輸出
+
+##### 客戶小票列印功能
+- [ ] 設計客戶小票格式
+- [ ] 實作 ESC/POS 命令格式化
+- [ ] 實作網路列印發送功能
+- [ ] 測試列印輸出
+
+##### 自動列印整合
+- [ ] 在 `completePayment()` 函數中整合列印功能
+- [ ] 實作並行列印（廚房單 + 小票同時發送）
+- [ ] 添加列印錯誤處理
+- [ ] 添加列印狀態提示
+
+##### 列印機設定管理
+- [ ] 系統設定頁面添加列印機設定
+  - 廚房列印機 IP 位址
+  - 櫃台列印機 IP 位址
+  - 列印機連接埠（預設 9100）
+  - 測試連線按鈕
+- [ ] 儲存設定到 localStorage
+- [ ] 提供列印機重新連線功能
+
+##### 錯誤處理與使用者體驗
+- [ ] 列印失敗時的提示訊息
+- [ ] 網路斷線時的降級處理
+- [ ] 支援手動重新列印功能
+- [ ] 添加列印日誌（除錯用）
+
+**驗收標準**：
+- ✅ 付款後自動列印廚房單和客戶小票
+- ✅ 廚房單格式正確，包含所有必要資訊
+- ✅ 客戶小票格式清晰，包含完整明細
+- ✅ 列印機設定可保存和修改
+- ✅ 列印失敗有適當提示
+- ✅ 支援手動重新列印
+
+**技術範例**：
+```javascript
+// ESC/POS 協定範例
+const initPrinter = () => '\x1B\x40'; // 初始化
+const setAlign = (align) => {
+  if (align === 'center') return '\x1B\x61\x01';
+  if (align === 'right') return '\x1B\x61\x02';
+  return '\x1B\x61\x00';
+};
+
+// 網路列印發送
+const sendToPrinter = async (ip, port, data) => {
+  const socket = new WebSocket(`ws://${ip}:${port}`);
+  socket.onopen = () => {
+    socket.send(data);
+    socket.close();
+  };
+};
+```
+
+**注意事項**：
+- Web 版限制：無法使用 USB 列印機，必須使用網路列印機
+- Safari 限制：可能需要處理 CORS 問題
+- 列印機必須與 iPad 在同一網路
+
+---
+
+## 已完成功能
+
+### ✅ Phase 1 核心功能（已完成）
+
+#### 點餐系統
+- ✅ 選單網格化展示
+- ✅ 分類標籤切換
+- ✅ 點擊加單到購物車
+- ✅ 購物車顯示與管理
+- ✅ 數量增減功能
+- ✅ 刪除品項功能
+- ✅ 清空購物車功能
+
+#### 結帳系統
+- ✅ 結帳彈窗展示
+- ✅ 訂單明細顯示
+- ✅ 現金付款金額輸入
+- ✅ 自動計算找零
+- ✅ 快速金額按鈕（$100/$500/$1000）
+- ✅ 收全額功能
+- ✅ 歸零功能
+- ✅ 訂單編號生成（#20260126001 格式）
+
+#### 銷售統計
+- ✅ 今日營業額顯示
+- ✅ 訂單數量顯示
+- ✅ 平均客單價計算
+- ✅ 時段分析（時間分佈圖）
+- ✅ 熱銷商品 TOP 10
+- ✅ 折扣明細顯示
+- ✅ 週報表
+- ✅ 月報表
+
+#### 折扣優惠系統
+- ✅ 單一品項折扣
+- ✅ 分類折扣
+- ✅ 總數量折扣
+- ✅ 折扣規則管理
+- ✅ 自動折扣計算
+- ✅ 多個折扣規則同時套用
+- ✅ 購物車顯示折扣金額
+- ✅ 結帳時明確列出折扣明細
+
+### ✅ Phase 2 功能（已完成）
+
+#### 規格選擇
+- ✅ 辣度選擇（不辣、微辣、中辣、特辣）
+- ✅ 蔥選擇（正常、多、少、去）
+- ✅ 蒜選擇（正常、多、少、去）
+- ✅ 醬選擇（正常、多、少、去）
+- ✅ 飲料規格（溫度、冰塊、甜度）
+- ✅ 統一規格快速套用
+- ✅ 單一品項編輯
+- ✅ 規格資訊儲存到訂單
+
+#### 折扣功能擴展
+- ✅ 品項折扣（快速金額、自訂）
+- ✅ 快速折扣按鈕（-$10、-$20、-$50）
+- ✅ 清除品項折扣功能
+- ✅ 購物車顯示品項折扣標籤
+- ✅ 結帳畫面顯示品項折扣總計
+- ✅ 手動折扣（訂單等級）
+- ✅ 選擇/自訂折扣原因
+
+#### 結帳條與歷史查詢
+- ✅ 本日結帳統計頁面
+- ✅ 營業額、折扣、實收展示
+- ✅ 完整銷售明細表格
+- ✅ 匯出結帳明細（CSV 格式）
+- ✅ 每日結帳確認與保存
+- ✅ 日報表歷史查詢（日期選擇器）
+- ✅ 週報表歷史查詢（週選擇器）
+- ✅ 月報表歷史查詢（月份選擇器）
+- ✅ 快速切換按鈕（今日/昨日/本週/上週/本月/上月）
+
+### ✅ 架構與重構（已完成）
+
+#### 狀態管理重構
+- ✅ 統一 appState 物件
+- ✅ StateManager 工具實現
+- ✅ Utils 工具函數
+- ✅ CONSTANTS 常數定義
+- ✅ 向後兼容層
+
+#### UI/UX 優化
+- ✅ 觸控響應速度優化
+- ✅ 禁止雙指縮放和雙擊放大
+- ✅ Modal 高度優化（Flexbox 佈局、90vh 最大高度）
+- ✅ 訂單編號格式統一（移除 '-'）
+- ✅ 結帳介面優化（折扣分層顯示）
+- ✅ 訂單明細展開/收起功能
+- ✅ 所有繁體中文亂碼修正
+
+#### 測試資料優化
+- ✅ 使用實際存在的品項
+- ✅ 同一訂單統一的口味規格
+- ✅ 飲料類各自隨機規格
+- ✅ 訂單明細正確顯示完整標籤
+
+---
+
+## 成功指標
+
+### 系統效能指標
+- **點餐速度**：完成一筆訂單 < 30 秒
+- **結帳速度**：完成結帳 < 20 秒
+- **列印速度**：小票列印 < 5 秒
+- **系統回應**：介面操作延遲 < 200ms
+- **穩定性**：系統當機率 < 0.1%
+
+### 業務影響指標
+- **效率提升**：點餐速度提升 50%+
+- **錯誤減少**：訂單錯誤率降低 80%+
+- **資料準確**：銷售資料 100% 準確
+- **成本節省**：人力成本降低 20-30%
+- **營業額成長**：透過資料分析提升 10-15%
+
+---
+
+## 下一步行動
+
+### 短期（1-2 週）
+1. 確認列印機型號，開始研究 ESC/POS 協定
+2. 建立列印機測試環境
+3. 實現廚房單和客戶小票列印功能
+4. 測試完整的付款與列印流程
+
+### 中期（3-4 週）
+1. 完成 Phase 1 所有任務
+2. 進行完整的功能測試
+3. 優化 UI/UX
+4. 準備 Vue 3 專案初始化
+
+### 長期（5+ 週）
+1. 開始 Vue 3 轉換
+2. 建置 Pinia Store 架構
+3. 實現所有元件化
+4. 整合 IndexedDB
+5. 部署到生產環境
+
+---
+
+## 參考資源
+
+### 內部文件
+- [spec.md](./spec.md) - 詳細規格文檔
+- [VUE3-MIGRATION-GUIDE.md](./VUE3-MIGRATION-GUIDE.md) - Vue 3 遷移指南
+- [VUE3-QUICKSTART.md](./VUE3-QUICKSTART.md) - Vue 3 快速開始
+- [REFACTORING-SUMMARY.md](./REFACTORING-SUMMARY.md) - 狀態管理重構
+
+### 外部資源
+- [Vue 3 官方文件](https://vuejs.org/)
+- [Pinia 狀態管理](https://pinia.vuejs.org/)
+- [Vant 4 UI 組件庫](https://vant-ui.github.io/vant/)
+- [Dexie.js IndexedDB](https://dexie.org/)
+
+---
+
+**版本**：v1.0  
+**建立日期**：2026-02-10  
+**最後更新**：2026-02-10  
+**維護者**：Claude Code Assistant  
+**狀態**：Phase 1 原型持續優化（UI/UX 改進、功能完善），列印機整合待開發

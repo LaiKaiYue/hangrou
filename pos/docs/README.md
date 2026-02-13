@@ -2,7 +2,7 @@
 
 > **夯肉 HANGROU iPad POS 點餐系統** - 技術文件總覽
 >
-> **最後更新**：2026-02-08
+> **最後更新**：2026-02-13
 > **專案狀態**：原型重構完成，準備 Vue 3 轉換
 
 ---
@@ -12,10 +12,11 @@
 ```
 pos/docs/
 ├── README.md                   # 本文件 - 文件導覽
-├── POS-PLANNER.md              # 📋 完整開發規劃
-├── REFACTORING-SUMMARY.md      # 🔧 狀態管理重構總結
-├── VUE3-MIGRATION-GUIDE.md     # 🚀 Vue 3 遷移指南
-├── VUE3-QUICKSTART.md          # ⚡ Vue 3 快速開始
+├── spec.md                     # ⭐ 規格文檔（核心 - 功能需求與技術設計）
+├── task.md                     # ⭐ 任務文檔（核心 - 開發計劃與進度）
+├── REFACTORING-SUMMARY.md      # 🔧 狀態管理重構總結（技術深入）
+├── VUE3-MIGRATION-GUIDE.md     # 🚀 Vue 3 遷移指南（技術深入）
+├── VUE3-QUICKSTART.md          # ⚡ Vue 3 快速開始（參考）
 └── DOCS-STRUCTURE.md           # 📊 文件結構說明
 ```
 
@@ -23,72 +24,91 @@ pos/docs/
 
 ## 🎯 快速導航
 
-### 想了解專案規劃？
-👉 **[POS-PLANNER.md](./POS-PLANNER.md)**
-- 完整的功能需求分析
-- 技術堆疊選擇
-- Phase 1-4 發展規劃
-- 資料庫結構設計
-- 開發進度追蹤
-- 更新記錄
+### ⭐ 核心文檔（必讀）
 
-### 想了解重構內容？
+#### 想了解功能需求與設計？
+👉 **[spec.md](./spec.md)** - 規格文檔
+- 專案概述與目標
+- 核心功能需求（點餐、結帳、出單、統計）
+- 技術架構（Vue 3、TypeScript、Pinia）
+- 當前架構設計（appState、StateManager、Utils）
+- 資料結構設計（IndexedDB）
+- UI/UX 設計規範與佈局
+- 列印機整合規範
+- 硬體需求
+
+#### 想了解開發計劃與進度？
+👉 **[task.md](./task.md)** - 任務文檔
+- Phase 1-4 開發計劃（具體週數與任務清單）
+- Vue 3 轉換步驟
+- 高優先級待辦事項（列印機整合等）
+- 已完成功能列表
+- 成功指標與下一步行動
+
+### 🔧 技術深入（參考）
+
+#### 想深入了解狀態管理重構？
 👉 **[REFACTORING-SUMMARY.md](./REFACTORING-SUMMARY.md)**
 - 為什麼需要重構
-- appState 狀態管理架構
-- StateManager 使用指南
-- Utils 工具函數說明
-- 向後兼容層實作
+- appState 狀態管理架構詳解
+- StateManager API 使用指南
+- Utils 工具函數詳細說明
+- 向後兼容層實作原理
 - 已知限制與待辦事項
 - 速查表（appState、StateManager、Utils）
 
-### 準備轉換成 Vue 3？
+#### 想了解 Vue 3 代碼轉換？
 👉 **[VUE3-MIGRATION-GUIDE.md](./VUE3-MIGRATION-GUIDE.md)**
-- Vue 3 轉換步驟
-- 原型程式碼 → Vue 3 對照
-- Pinia Store 架構設計
+- Vue 3 轉換完整步驟
+- 原型程式碼 → Vue 3 對照範例
+- Pinia Store 架構設計詳解
 - 元件化拆分策略
-- 詳細轉換範例
+- 詳細的函數轉換範例
 - 最佳實踐建議
 
-### 準備開始 Vue 3 開發？
+### ⚡ 快速開始（初始化）
+
+#### 準備開始 Vue 3 開發？
 👉 **[VUE3-QUICKSTART.md](./VUE3-QUICKSTART.md)**
-- Vue 3 專案初始化
+- Vue 3 專案初始化完整步驟
 - Vite 配置說明
 - TypeScript 設定
 - Vant 4 整合
-- 開發流程指引
-
-### 想了解文件組織結構？
-👉 **[DOCS-STRUCTURE.md](./DOCS-STRUCTURE.md)**
-- 文件組織結構圖
-- 文件關係圖
-- 閱讀路徑建議
-- 文件維護規範
+- Pinia Store 建立
+- Capacitor 配置（iOS 打包）
+- 開發與建構命令
 
 ---
 
-## 📖 閱讀順序建議
+## 📖 推薦閱讀路徑
 
-### 路線 1：新加入開發者
+### 🟢 新加入開發者（完整路線）
 ```
-1. POS-PLANNER.md           → 了解專案全貌
-2. REFACTORING-SUMMARY.md    → 理解當前架構
-3. VUE3-MIGRATION-GUIDE.md   → 準備轉換
-4. VUE3-QUICKSTART.md        → 開始開發
-```
-
-### 路線 2：只想了解重構
-```
-1. REFACTORING-SUMMARY.md    → 重構內容總覽
-2. VUE3-MIGRATION-GUIDE.md   → 如何轉換（選讀）
+1. spec.md                  → 了解功能需求與技術設計
+2. task.md                  → 了解開發計劃與進度
+3. UE3-QUICKSTART.md        → 建立 Vue 3 專案
+4. VUE3-MIGRATION-GUIDE.md  → 準備代碼轉換
+5. REFACTORING-SUMMARY.md   → 理解現有架構（深入）
 ```
 
-### 路線 3：準備開始 Vue 3 開發
+### 🟡 想快速上手（精簡路線）
 ```
-1. REFACTORING-SUMMARY.md    → 理解現有架構
-2. VUE3-MIGRATION-GUIDE.md   → 轉換對照表
-3. VUE3-QUICKSTART.md        → 建立專案
+1. spec.md                  → 了解功能規格（30 分鐘）
+2. task.md                  → 了解開發計劃（20 分鐘）
+3. VUE3-QUICKSTART.md       → 建立專案（1 小時）
+```
+
+### 🔵 項目經理/決策層（管理路線）
+```
+1. spec.md                  → 功能與技術設計
+2. task.md                  → 開發進度與成功指標
+3. DOCS-STRUCTURE.md        → 理解文檔組織（參考）
+```
+
+### 🟣 只想深入理解架構（技術路線）
+```
+1. REFACTORING-SUMMARY.md   → 狀態管理架構
+2. VUE3-MIGRATION-GUIDE.md  → 代碼轉換對照
 ```
 
 ---
@@ -137,7 +157,7 @@ ReportPage.vue      // 報表頁面
 
 ---
 
-## 📊 當前進度
+## 📊 當前進度與版本
 
 ### ✅ 已完成
 - [x] 可操作原型（HTML/CSS/JavaScript）
@@ -180,7 +200,8 @@ ReportPage.vue      // 報表頁面
 
 | 文件 | 版本 | 最後更新 | 狀態 |
 |------|------|----------|------|
-| POS-PLANNER.md | v5.1 | 2026-02-08 | ✅ 最新 |
+| spec.md | v1.0 | 2026-02-10 | ✅ 最新（新增） |
+| task.md | v1.0 | 2026-02-10 | ✅ 最新（新增） |
 | REFACTORING-SUMMARY.md | v1.0 | 2026-02-08 | ✅ 最新 |
 | VUE3-MIGRATION-GUIDE.md | v1.0 | 2026-02-08 | ✅ 最新 |
 | VUE3-QUICKSTART.md | v1.0 | 2026-02-08 | ✅ 最新 |

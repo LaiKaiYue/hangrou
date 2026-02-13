@@ -34,7 +34,8 @@
 hangrou/
 ├── 📱 pos/                          # iPad POS 點餐系統
 │   ├── docs/                        # POS 專案文件
-│   │   ├── POS-PLANNER.md           # 開發規劃
+│   │   ├── spec.md                  # 功能規格及技術設計
+│   │   ├── task.md                  # 開發計畫及進度追蹤
 │   │   └── VUE3-QUICKSTART.md        # Vue 3 快速開始
 │   ├── prototype.html               # 可操作原型（已完成）
 │   ├── src/                         # POS 原始碼（待建立）
@@ -243,7 +244,8 @@ python -m http.server 8000
 
 詳細說明請參考：
 - [pos/docs/README.md](pos/docs/README.md) - **POS 系統文件導覽（推薦入口）**
-- [pos/docs/POS-PLANNER.md](pos/docs/POS-PLANNER.md) - 完整開發規劃
+- [pos/docs/spec.md](pos/docs/spec.md) - 功能規格及技術設計
+- [pos/docs/task.md](pos/docs/task.md) - 開發計畫及進度追蹤
 - [pos/docs/REFACTORING-SUMMARY.md](pos/docs/REFACTORING-SUMMARY.md) - 狀態管理重構總結
 - [pos/docs/VUE3-MIGRATION-GUIDE.md](pos/docs/VUE3-MIGRATION-GUIDE.md) - Vue 3 遷移指南
 - [pos/docs/DOCS-STRUCTURE.md](pos/docs/DOCS-STRUCTURE.md) - 文件結構說明
@@ -485,9 +487,10 @@ npm run dev
 
 詳細說明請參考：
 - [pos/docs/README.md](pos/docs/README.md) - **POS 系統文件導覽（推薦入口）**
+- [pos/docs/spec.md](pos/docs/spec.md) - 功能規格及技術設計
+- [pos/docs/task.md](pos/docs/task.md) - 開發計畫及進度追蹤
 - [pos/docs/VUE3-QUICKSTART.md](pos/docs/VUE3-QUICKSTART.md) - Vue 3 快速開始
 - [pos/docs/VUE3-MIGRATION-GUIDE.md](pos/docs/VUE3-MIGRATION-GUIDE.md) - Vue 3 遷移指南
-- [pos/docs/POS-PLANNER.md](pos/docs/POS-PLANNER.md) - 完整開發規劃
 
 ### 測試暗黑模式
 1. 點擊右上角主題切換按鈕
@@ -756,7 +759,8 @@ function updateCart() {
 
 ### POS 系統相關
 - [pos/docs/README.md](pos/docs/README.md) - **POS 系統文件導覽（推薦入口）**
-- [pos/docs/POS-PLANNER.md](pos/docs/POS-PLANNER.md) - POS 開發規劃
+- [pos/docs/spec.md](pos/docs/spec.md) - 功能規格及技術設計
+- [pos/docs/task.md](pos/docs/task.md) - 開發計畫及進度追蹤
 - [pos/docs/REFACTORING-SUMMARY.md](pos/docs/REFACTORING-SUMMARY.md) - 狀態管理重構總結
 - [pos/docs/VUE3-MIGRATION-GUIDE.md](pos/docs/VUE3-MIGRATION-GUIDE.md) - Vue 3 遷移指南
 - [pos/docs/VUE3-QUICKSTART.md](pos/docs/VUE3-QUICKSTART.md) - Vue 3 快速開始
