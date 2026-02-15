@@ -1,0 +1,60 @@
+/* 夯肉 POS 系统 - CSS 变量定义 */
+
+:root {
+  /* 主色调 */
+  --primary-color: #FF6B35;
+  --secondary-color: #FF8C42;
+  --accent-color: #2D3436;
+
+  /* 功能色 */
+  --success-color: #00B894;
+  --warning-color: #FDCB6E;
+  --danger-color: #D63031;
+  --info-color: #0984E3;
+
+  /* 背景色 */
+  --bg-color: #FFFFFF;
+  --bg-gray: #F8F9FA;
+  --card-bg: #FFFFFF;
+
+  /* 文字颜色 */
+  --text-dark: #2D3436;
+  --text-gray: #636E72;
+  --text-light: #B2BEC3;
+
+  /* 边框颜色 */
+  --border-color: #DFE6E9;
+  --border-light: #ECEFF1;
+
+  /* 字体大小 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+
+  /* 圆角 */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* 过渡时间 */
+  --transition-fast: 0.15s;
+  --transition-base: 0.3s;
+  --transition-slow: 0.5s;
+}

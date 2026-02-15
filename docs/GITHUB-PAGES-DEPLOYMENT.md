@@ -131,8 +131,8 @@ A: GitHub Pro 才支持私有倉庫的 Pages，免費版需要 Public
 
 部署完成後，測試以下內容：
 
-1. **桌面瀏覽**：Chrome、Safari、Firefox
-2. **手機瀏覽**：iOS Safari、Android Chrome
+1. **桌面瀏覽**：Chrome、Firefox
+2. **手機瀏覽**：iOS Chrome、Android Chrome
 3. **功能測試**：
    - [ ] 輪播 Banner 正常
    - [ ] 菜單切換正常

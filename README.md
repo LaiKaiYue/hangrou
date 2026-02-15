@@ -81,7 +81,7 @@ python -m http.server 8000
 
 ### 基本資訊
 - **技術**：Vue 3 + TypeScript + Vant 4
-- **平台**：iPad 9 (Safari 瀏覽器)
+- **平台**：iPad 9 (Chrome 瀏覽器)
 - **資料庫**：IndexedDB（本地）
 - **列印**：ESC/POS 協定（網路列印機）
 - **狀態**：🚧 規劃中，待開發

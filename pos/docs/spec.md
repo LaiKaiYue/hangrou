@@ -1,8 +1,8 @@
 # 夯肉 HANGROU POS 系統規格書
 
-> **版本**：v1.0  
-> **最後更新**：2026-02-10  
-> **狀態**：Phase 1 原型完成，準備 Vue 3 轉換
+> **版本**：v1.2
+> **最後更新**：2026-02-16
+> **狀態**：Week 6 列印功能完成（瀏覽器列印），Vue 3 專案開發中
 
 ---
 
@@ -23,7 +23,7 @@
 
 ### 專案資訊
 - **專案名稱**：夯肉 HANGROU iPad POS 系統
-- **設備平台**：iPad 9 (10.2吋，2021年及後續機型) - 使用 Safari 瀏覽器
+- **設備平台**：iPad 9 (10.2吋，2021年及後續機型) - 使用 Chrome 瀏覽器
 - **技術堆疊**：Vue 3 + TypeScript + Pinia + Vant 4
 - **業務類型**：日式炭火燒烤夜市攤位
 - **目標使用者**：店內工作人員
@@ -34,7 +34,7 @@
 
 ### Phase 1 特色
 - ✅ **Vue 3 開發**：學習曲線平緩，開發效率高
-- ✅ **Web 優先**：在 iPad Safari 瀏覽器上運作
+- ✅ **Web 優先**：在 iPad Chrome 瀏覽器上運作
 - ✅ **完全本地運作**：使用 IndexedDB 本地資料庫，不需網路連線
 - ✅ **簡化付款流程**：Phase 1 專注於現金付款，快速上手
 - ✅ **核心功能優先**：點餐、結帳、列印、統計四大核心功能
@@ -67,8 +67,13 @@
 - **單一品項折扣**：買幾串折多少（例如：烤香菇買3串折$5）
 - **分類折扣**：同分類商品達到數量後折扣
 - **總數量折扣**：購物車總數達到數量後折扣
+- **依價格折扣**（2026-02-14 新增）：根據品項價格設定折扣（例如：買3串 $35 的品項折$5）
 - **品項折扣**（Phase 2）：點擊品項時設定金額折扣
 - **手動折扣**：快速折扣按鈕（-$10、-$20、-$50）與自訂金額
+- **折扣規則使用次數顯示**（2026-02-14 新增）：
+  - 購物車顯示「N 個優惠生效中」
+  - 結帳畫面詳細列出各規則名稱及使用次數（如：「購買 3 串烤香菇 x2 -$10」）
+  - 訂單明細完整顯示各折扣規則應用情況
 
 ### 2. 結帳系統 (Checkout)
 
@@ -132,6 +137,9 @@
 
 ```javascript
 {
+  // 開發環境
+  "nodeVersion": "24.13.1",  // 必要版本（Vite 5 需求）
+
   // 前端框架
   "framework": "Vue 3",
   "language": "TypeScript",
@@ -374,33 +382,44 @@ const DB_STRUCTURE = {
 
 ```javascript
 {
-  id: "order_20260126_001",
-  orderNumber: "#20260126001",
+  orderNumber: "#20260126001",    // 訂單編號（格式：#YYYYMMDD###）
   items: [
     {
       itemId: "item_chicken_skewer",
-      name: "雞肉串",
-      category: "chicken",
-      quantity: 2,
-      price: 50,
+      menuItem: {                  // 完整選單品項資料
+        id: "item_chicken_skewer",
+        name: "雞肉串",
+        category: "chicken",
+        price: 50,
+        // ... 其他欄位
+      },
+      qty: 2,
       spicy: "中辣",
       onion: "蔥多",
       garlic: "蒜多",
       sauce: "",
-      custom: "蔥多、蒜多",
-      itemDiscount: 0
+      custom: ["蔥多", "蒜多"],
+      itemDiscount: 0,
+      finalPrice: 50               // 單價（品項折扣後）
     }
   ],
-  subtotal: 260,              // 原價小計
-  totalItemDiscount: 0,       // 品項折扣總額
-  discount: 0,                // 自動折扣金額
-  total: 260,                 // 總計
-  paymentMethod: "cash",
-  receivedAmount: 1000,
-  changeAmount: 740,
-  orderStatus: "completed",
-  createdAt: "2026-01-26T11:35:00Z",
-  completedAt: "2026-01-26T11:36:00Z"
+  subtotal: 260,                   // 小計（品項折扣後）
+  itemDiscountTotal: 0,            // 品項折扣總額
+  autoDiscount: 0,                 // 自動折扣金額
+  discountDetails: [               // 折扣規則明細（2026-02-14 新增）
+    {
+      ruleId: 1,
+      description: "購買 3 串烤香菇 x2",  // 顯示使用次數
+      amount: 10
+    }
+  ],
+  manualDiscount: 0,               // 手動折扣金額
+  totalDiscount: 0,                // 總折扣（品項 + 自動 + 手動）
+  total: 260,                      // 應收總計
+  paidAmount: 1000,                // 實收金額
+  change: 740,                     // 找零
+  timestamp: "2026-01-26T11:35:00Z",  // 訂單時間戳
+  businessDate: "2026-01-26"       // 營業日期
 }
 ```
 
@@ -409,14 +428,34 @@ const DB_STRUCTURE = {
 ```javascript
 {
   id: 1,
-  type: "item",              // "item" | "category" | "total"
+  type: "item",              // "item" | "category" | "total" | "price"
   itemId: "item_mushroom",   // 單一品項折扣時使用
   categoryId: "category_chicken",  // 分類折扣時使用
+  priceThreshold: 35,        // 依價格折扣時使用（2026-02-14 新增）
   quantity: 3,               // 購買數量
   discountAmount: 5,         // 折扣金額
   active: true,
   createdAt: "2026-01-26T10:00:00Z",
   updatedAt: "2026-01-26T10:00:00Z"
+}
+```
+
+**折扣類型說明**：
+- `item`：單一品項折扣，根據特定品項數量
+- `category`：分類折扣，根據特定分類品項總數量
+- `total`：總數量折扣，根據購物車所有品項總數量
+- `price`：依價格折扣，根據特定價格的品項數量（2026-02-14 新增）
+
+**折扣規則使用次數計算**（2026-02-14 新增）：
+```javascript
+// 計算使用次數
+const times = Math.floor(qualifiedQty / rule.quantity)
+const discountAmount = times * rule.discountAmount
+
+// 生成描述時加上次數
+let description = `購買 ${rule.quantity} 串${rule.itemName || '未知品項'}`
+if (times > 1) {
+  description += ` x${times}`  // 例如：「購買 3 串烤香菇 x2」
 }
 ```
 
@@ -617,7 +656,15 @@ const DB_STRUCTURE = {
 
 ---
 
-**版本**：v1.0  
-**建立日期**：2026-02-10  
-**最後更新**：2026-02-10  
+**版本**：v1.2
+**建立日期**：2026-02-10
+**最後更新**：2026-02-16
 **維護者**：Claude Code Assistant
+**更新內容**：
+- Week 6 列印功能完整實現（階段 1 - 瀏覽器列印）
+- 建立列印架構（PrinterStore、PrintService、類型定義）
+- 整合自動列印到結帳流程（CheckoutModal）
+- 新增列印設定介面（SettingsModal）
+- 實作訂單重新列印功能（ReportsModal）
+- 實作列印佇列和錯誤處理機制
+- 建立測試檢查清單文件

@@ -2,8 +2,8 @@
 
 > **夯肉 HANGROU iPad POS 點餐系統** - 技術文件總覽
 >
-> **最後更新**：2026-02-13
-> **專案狀態**：原型重構完成，準備 Vue 3 轉換
+> **最後更新**：2026-02-15
+> **專案狀態**：Week 5 結帳完成，Week 6 列印功能設計中
 
 ---
 
@@ -17,7 +17,10 @@ pos/docs/
 ├── REFACTORING-SUMMARY.md      # 🔧 狀態管理重構總結（技術深入）
 ├── VUE3-MIGRATION-GUIDE.md     # 🚀 Vue 3 遷移指南（技術深入）
 ├── VUE3-QUICKSTART.md          # ⚡ Vue 3 快速開始（參考）
-└── DOCS-STRUCTURE.md           # 📊 文件結構說明
+├── DOCS-STRUCTURE.md           # 📊 文件結構說明
+└── plans/                      # 📋 實施計劃目錄
+    ├── 2026-02-13-vue3-migration-plan.md        # Vue 3 遷移總規劃（8週）
+    └── 2026-02-15-printer-integration-design.md # Week 6 列印功能設計
 ```
 
 ---
@@ -78,31 +81,56 @@ pos/docs/
 - Capacitor 配置（iOS 打包）
 - 開發與建構命令
 
+### 📋 實施計劃（週次規劃）
+
+#### 想了解完整的 8 週開發規劃？
+👉 **[plans/2026-02-13-vue3-migration-plan.md](./plans/2026-02-13-vue3-migration-plan.md)**
+- Vue 3 遷移總規劃（8 週完整視圖）
+- 每週詳細任務清單與驗收標準
+- Pinia Stores 設計詳解
+- Composables 架構設計
+- TypeScript 類型定義規範
+- 測試策略與性能優化
+- 技術決策理由與風險應對
+
+#### 想了解 Week 6 列印功能設計？
+👉 **[plans/2026-02-15-printer-integration-design.md](./plans/2026-02-15-printer-integration-design.md)**
+- 列印功能設計（階段 1：瀏覽器列印）
+- PrinterStore 數據結構
+- 收據格式設計（58mm/80mm）
+- 中文對齊處理算法
+- 列印佇列機制
+- 錯誤處理策略
+- 6 天開發時程規劃
+
 ---
 
 ## 📖 推薦閱讀路徑
 
 ### 🟢 新加入開發者（完整路線）
 ```
-1. spec.md                  → 了解功能需求與技術設計
-2. task.md                  → 了解開發計劃與進度
-3. UE3-QUICKSTART.md        → 建立 Vue 3 專案
-4. VUE3-MIGRATION-GUIDE.md  → 準備代碼轉換
-5. REFACTORING-SUMMARY.md   → 理解現有架構（深入）
+1. spec.md                                   → 了解功能需求與技術設計
+2. task.md                                   → 了解開發計劃與進度
+3. plans/2026-02-13-vue3-migration-plan.md   → 了解 8 週完整規劃
+4. VUE3-QUICKSTART.md                        → 建立 Vue 3 專案
+5. VUE3-MIGRATION-GUIDE.md                   → 準備代碼轉換
+6. REFACTORING-SUMMARY.md                    → 理解現有架構（深入）
 ```
 
 ### 🟡 想快速上手（精簡路線）
 ```
-1. spec.md                  → 了解功能規格（30 分鐘）
-2. task.md                  → 了解開發計劃（20 分鐘）
-3. VUE3-QUICKSTART.md       → 建立專案（1 小時）
+1. spec.md                                   → 了解功能規格（30 分鐘）
+2. task.md                                   → 了解開發計劃（20 分鐘）
+3. plans/2026-02-13-vue3-migration-plan.md   → 瀏覽週次規劃（15 分鐘）
+4. VUE3-QUICKSTART.md                        → 建立專案（1 小時）
 ```
 
 ### 🔵 項目經理/決策層（管理路線）
 ```
-1. spec.md                  → 功能與技術設計
-2. task.md                  → 開發進度與成功指標
-3. DOCS-STRUCTURE.md        → 理解文檔組織（參考）
+1. spec.md                                   → 功能與技術設計
+2. task.md                                   → 開發進度與成功指標
+3. plans/2026-02-13-vue3-migration-plan.md   → 完整實施規劃
+4. DOCS-STRUCTURE.md                         → 理解文檔組織（參考）
 ```
 
 ### 🟣 只想深入理解架構（技術路線）
@@ -200,11 +228,13 @@ ReportPage.vue      // 報表頁面
 
 | 文件 | 版本 | 最後更新 | 狀態 |
 |------|------|----------|------|
-| spec.md | v1.0 | 2026-02-10 | ✅ 最新（新增） |
-| task.md | v1.0 | 2026-02-10 | ✅ 最新（新增） |
+| spec.md | v1.1 | 2026-02-14 | ✅ 最新 |
+| task.md | v1.1 | 2026-02-14 | ✅ 最新 |
 | REFACTORING-SUMMARY.md | v1.0 | 2026-02-08 | ✅ 最新 |
 | VUE3-MIGRATION-GUIDE.md | v1.0 | 2026-02-08 | ✅ 最新 |
 | VUE3-QUICKSTART.md | v1.0 | 2026-02-08 | ✅ 最新 |
+| plans/2026-02-13-vue3-migration-plan.md | v1.1 | 2026-02-15 | ✅ 最新（更新 Week 6） |
+| plans/2026-02-15-printer-integration-design.md | v1.0 | 2026-02-15 | ✅ 最新（新增） |
 
 ### 更新原則
 - 每次重大更新後更新版本號
