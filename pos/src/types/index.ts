@@ -19,3 +19,6 @@ export * from './business';
 
 // 列印相關
 export * from './printer';
+
+// 庫存相關
+export * from './inventory';
