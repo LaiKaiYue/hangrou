@@ -7,29 +7,15 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { MenuItem, CategoryNames } from '@/types'
 import { DEFAULT_CATEGORY_NAMES, DISCOUNT_TYPE_INFO } from '@/utils/constants'
+import { getAllMenuItems, updateMenuItem as dbUpdateMenuItem } from '@/services/database'
 
 export const useConfigStore = defineStore('config', () => {
   // ===== State =====
 
   /**
-   * 菜單品項列表
+   * 菜單品項列表（從 IndexedDB 載入）
    */
-  const menuItems = ref<MenuItem[]>([
-    { id: 1, name: '牛五花', category: 'beef', price: 120, icon: '🥩', desc: '澳洲進口牛五花' },
-    { id: 2, name: '牛小排', category: 'beef', price: 150, icon: '🥩', desc: '厚切牛小排' },
-    { id: 3, name: '牛舌', category: 'beef', price: 130, icon: '👅', desc: '鹽烤牛舌' },
-    { id: 4, name: '豬肋排', category: 'pork', price: 80, icon: '🍖', desc: '醃製豬肋排' },
-    { id: 5, name: '培根捲', category: 'pork', price: 50, icon: '🥓', desc: '培根捲蘆筍' },
-    { id: 6, name: '香腸', category: 'pork', price: 40, icon: '🌭', desc: '台式香腸' },
-    { id: 7, name: '雞肉串', category: 'chicken', price: 50, icon: '🍢', desc: '新鮮雞腿肉' },
-    { id: 8, name: '雞翅', category: 'chicken', price: 60, icon: '🍗', desc: '鹽烤雞翅' },
-    { id: 9, name: '烤玉米', category: 'vegetable', price: 40, icon: '🌽', desc: '碳烤玉米' },
-    { id: 10, name: '烤青椒', category: 'vegetable', price: 30, icon: '🫑', desc: '青椒塞肉' },
-    { id: 11, name: '串燒組合', category: 'skewer', price: 100, icon: '🍢', desc: '綜合串燒' },
-    { id: 12, name: '烤香菇', category: 'vegetable', price: 35, icon: '🍄', desc: '碳烤香菇' },
-    { id: 13, name: '可樂', category: 'drink', price: 30, icon: '🥤', desc: '可口可樂' },
-    { id: 14, name: '啤酒', category: 'drink', price: 60, icon: '🍺', desc: '台灣啤酒' }
-  ])
+  const menuItems = ref<MenuItem[]>([])
 
   /**
    * 分類名稱映射
@@ -94,9 +80,53 @@ export const useConfigStore = defineStore('config', () => {
   // ===== Actions =====
 
   /**
+   * 從 IndexedDB 載入菜單品項（僅載入啟用的品項）
+   */
+  async function loadMenuItems(): Promise<void> {
+    try {
+      const allItems = await getAllMenuItems()
+      // 僅顯示啟用的品項，並按 sortOrder 排序
+      menuItems.value = allItems
+        .filter(item => item.active)
+        .sort((a, b) => (a.sortOrder || a.id) - (b.sortOrder || b.id))
+    } catch (error) {
+      console.error('載入菜單失敗：', error)
+      throw error
+    }
+  }
+
+  /**
+   * 啟用/停用菜單品項（軟刪除）
+   */
+  async function toggleMenuItem(id: number, active: boolean): Promise<void> {
+    try {
+      await dbUpdateMenuItem(id, { active })
+      // 重新載入菜單
+      await loadMenuItems()
+    } catch (error) {
+      console.error('切換品項狀態失敗：', error)
+      throw error
+    }
+  }
+
+  /**
+   * 重新載入單一品項（用於更新價格等資訊）
+   */
+  async function refreshMenuItem(id: number): Promise<void> {
+    try {
+      await loadMenuItems()
+    } catch (error) {
+      console.error('重新載入品項失敗：', error)
+      throw error
+    }
+  }
+
+  /**
+   * @deprecated 請使用 MenuService.addMenuItem() 替代
    * 新增菜單品項
    */
   function addMenuItem(item: Omit<MenuItem, 'id'>): void {
+    console.warn('addMenuItem() 已棄用，請使用 MenuService.addMenuItem()')
     const maxId = Math.max(...menuItems.value.map(i => i.id), 0)
     menuItems.value.push({
       ...item,
@@ -105,9 +135,11 @@ export const useConfigStore = defineStore('config', () => {
   }
 
   /**
+   * @deprecated 請使用 MenuService.updateMenuItem() 替代
    * 更新菜單品項
    */
   function updateMenuItem(id: number, updates: Partial<MenuItem>): void {
+    console.warn('updateMenuItem() 已棄用，請使用 MenuService.updateMenuItem()')
     const index = menuItems.value.findIndex(item => item.id === id)
     if (index !== -1) {
       menuItems.value[index] = { ...menuItems.value[index], ...updates }
@@ -115,9 +147,11 @@ export const useConfigStore = defineStore('config', () => {
   }
 
   /**
+   * @deprecated 請使用 toggleMenuItem() 或 MenuService 替代
    * 刪除菜單品項
    */
   function deleteMenuItem(id: number): void {
+    console.warn('deleteMenuItem() 已棄用，請使用 toggleMenuItem() 進行軟刪除')
     const index = menuItems.value.findIndex(item => item.id === id)
     if (index !== -1) {
       menuItems.value.splice(index, 1)
@@ -145,9 +179,12 @@ export const useConfigStore = defineStore('config', () => {
     isBeerItem,
 
     // Actions
-    addMenuItem,
-    updateMenuItem,
-    deleteMenuItem,
+    loadMenuItems,
+    toggleMenuItem,
+    refreshMenuItem,
+    addMenuItem, // @deprecated
+    updateMenuItem, // @deprecated
+    deleteMenuItem, // @deprecated
     updateCategoryName
   }
 })

@@ -154,3 +154,14 @@ export function formatWeek(date: string | Date): string {
 export function formatMonth(date: string | Date): string {
   return dayjs(date).format('YYYY-MM');
 }
+
+/**
+ * 生成唯一 ID
+ * @param prefix ID 前綴（例如：'restock'）
+ * @returns 格式：prefix_timestamp_random（例如：restock_1708099200000_a3f2）
+ */
+export function generateId(prefix: string): string {
+  const timestamp = Date.now();
+  const random = Math.random().toString(36).substring(2, 6);
+  return `${prefix}_${timestamp}_${random}`;
+}

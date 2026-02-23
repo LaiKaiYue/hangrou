@@ -23,6 +23,14 @@ export interface MenuItem {
   icon: string;
   /** 描述 */
   desc: string;
+  /** 是否啟用（動態菜單管理用） */
+  active: boolean;
+  /** 排序順序（動態菜單管理用） */
+  sortOrder?: number;
+  /** 建立時間（動態菜單管理用） */
+  createdAt: string;
+  /** 更新時間（動態菜單管理用） */
+  updatedAt: string;
 }
 
 /**

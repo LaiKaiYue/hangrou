@@ -5,6 +5,7 @@
 
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { saveInventory, bulkSaveInventory } from '@/services/database'
 import type {
   Inventory,
   RestockRecord,
@@ -107,6 +108,12 @@ export const useInventoryStore = defineStore('inventory', () => {
         unit: item.unit,
         safeStock: item.safeStock,
         lastRestockDate: undefined,
+        // 新增：定時上下架和每日限量欄位
+        availableFrom: undefined,
+        availableTo: undefined,
+        dailyLimit: undefined,
+        dailySold: 0,
+        // 時間戳
         createdAt: now,
         updatedAt: now
       }
@@ -172,6 +179,26 @@ export const useInventoryStore = defineStore('inventory', () => {
   }
 
   /**
+   * 直接設定庫存數量（用於盤點）
+   * @param itemId 品項 ID
+   * @param quantity 新的庫存數量
+   */
+  function setStock(itemId: number, quantity: number): void {
+    const inventory = inventoryMap.value[itemId]
+    if (!inventory) {
+      console.warn(`品項 ID ${itemId} 不存在於庫存中`)
+      return
+    }
+
+    // 更新庫存數量
+    inventory.currentStock = quantity
+    inventory.updatedAt = new Date().toISOString()
+
+    // 同步到 IndexedDB
+    saveInventory(inventory)
+  }
+
+  /**
    * 設定安全庫存量（Phase 3 使用）
    * @param itemId 品項 ID
    * @param safeStock 安全庫存量
@@ -185,6 +212,67 @@ export const useInventoryStore = defineStore('inventory', () => {
 
     inventory.safeStock = safeStock
     inventory.updatedAt = new Date().toISOString()
+  }
+
+  /**
+   * 更新庫存物件（用於編輯 Modal）
+   * @param inventory 完整的庫存物件
+   */
+  function updateInventoryObject(inventory: Inventory): void {
+    inventoryMap.value[inventory.itemId] = inventory
+  }
+
+  /**
+   * 累加今日已售數量（結帳時調用）
+   * @param itemId 品項 ID
+   * @param quantity 銷售數量
+   */
+  function increaseDailySold(itemId: number, quantity: number): void {
+    const inventory = inventoryMap.value[itemId]
+    if (!inventory) {
+      console.warn(`找不到品項 ID ${itemId} 的庫存記錄`)
+      return
+    }
+
+    inventory.dailySold += quantity
+    inventory.updatedAt = new Date().toISOString()
+
+    // 同步到 IndexedDB
+    saveInventory(inventory)
+  }
+
+  /**
+   * 重置所有品項的今日已售數量（每日手動重置）
+   */
+  async function resetAllDailySold(): Promise<void> {
+    const inventoryList = Object.values(inventoryMap.value)
+    const now = new Date().toISOString()
+
+    inventoryList.forEach(inventory => {
+      inventory.dailySold = 0
+      inventory.updatedAt = now
+    })
+
+    // 批量同步到 IndexedDB
+    await bulkSaveInventory(inventoryList)
+  }
+
+  /**
+   * 重置單一品項的今日已售數量
+   * @param itemId 品項 ID
+   */
+  function resetDailySold(itemId: number): void {
+    const inventory = inventoryMap.value[itemId]
+    if (!inventory) {
+      console.warn(`找不到品項 ID ${itemId} 的庫存記錄`)
+      return
+    }
+
+    inventory.dailySold = 0
+    inventory.updatedAt = new Date().toISOString()
+
+    // 同步到 IndexedDB
+    saveInventory(inventory)
   }
 
   /**
@@ -228,7 +316,12 @@ export const useInventoryStore = defineStore('inventory', () => {
     updateInventory,
     increaseStock,
     decreaseStock,
+    setStock,
     setSafeStock,
+    updateInventoryObject,
+    increaseDailySold,
+    resetAllDailySold,
+    resetDailySold,
     setCurrentEditItem,
     clearAllInventory,
     resetInventoryState

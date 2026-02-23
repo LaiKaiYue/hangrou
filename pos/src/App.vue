@@ -1,5 +1,22 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
+import { useConfigStore } from '@/stores'
+import { initializeDefaultMenuItems } from '@/services/database'
 import MainView from '@/views/MainView.vue'
+
+const configStore = useConfigStore()
+
+// 應用啟動時初始化資料並載入菜單
+onMounted(async () => {
+  try {
+    // 首次啟動時初始化預設菜單品項
+    await initializeDefaultMenuItems()
+    // 載入菜單品項到 ConfigStore
+    await configStore.loadMenuItems()
+  } catch (error) {
+    console.error('應用初始化失敗：', error)
+  }
+})
 </script>
 
 <template>

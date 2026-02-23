@@ -111,9 +111,19 @@ hangrou/
 - ✅ **狀態管理重構完成**（統一 appState、StateManager、Utils，準備 Vue 3 轉換）
 - ✅ **Vue 3 專案初始化完成**（Vite + TypeScript + Pinia + Vant 4）- 2026-02-13
 - ✅ **列印功能完成**（階段 1 - 瀏覽器列印）- Week 6 完成（2026-02-16）
+- ✅ **庫存管理系統完成（Phase 1）**- Week 7 完成（2026-02-17）
+  - 類型定義（Inventory, RestockRecord, LowStockItem）
+  - IndexedDB 資料庫服務（Dexie.js）
+  - InventoryStore（Pinia）
+  - 初始庫存設定組件
+  - 庫存總覽組件（低庫存視覺標記）
+  - 進貨表單組件
+  - 進貨歷史組件（篩選與查詢）
+  - 低庫存預警（徽章提示、詳細提示）
+  - 完整測試清單
 - ⏳ Vue 3 組件開發（持續進行中）
-- ⏳ IndexedDB 資料庫整合（待開發）
 - ⏳ 藍牙列印機整合（階段 2，待開發）
+- ⏳ 庫存管理 Phase 2（自動扣減、進貨統計，待開發）
 
 **原型功能**：
 - 📍 主畫面：分類切換、選單展示、購物車管理
@@ -241,6 +251,42 @@ hangrou/
   - **向後兼容層**：使用 `window` 物件確保現有程式碼正常運作
   - **移除重複變數宣告**：修復語法錯誤
   - 詳細說明：`pos/docs/REFACTORING-SUMMARY.md`
+- 📦 **庫存管理系統**（Phase 1 - Vue 3 實現，2026-02-17 完成）：
+  - **初始庫存設定**：
+    - 批量設定所有14個品項的初始庫存和單位
+    - 支援6種單位：串、瓶、公斤、份、個、盒
+    - 首次開啟自動引導設定
+    - 資料持久化（Pinia + IndexedDB）
+  - **庫存總覽**：
+    - 顯示所有品項當前庫存
+    - 統計卡片（總品項、有庫存、低庫存、無庫存）
+    - 低庫存品項特殊標記（黃色背景、警告標籤）
+    - 無庫存品項特殊標記（紅色背景、危險標籤）
+    - 低庫存品項優先排序
+  - **進貨管理**：
+    - 選擇品項、輸入數量、供應商名稱
+    - 進貨價格（選填）、進貨日期、備註
+    - 即時顯示當前庫存
+    - 表單驗證（品項、數量、供應商必填）
+    - 自動更新庫存數量
+    - 記錄進貨歷史到 IndexedDB
+  - **進貨歷史**：
+    - 顯示所有進貨記錄（按時間倒序）
+    - 篩選功能（品項、供應商、日期範圍）
+    - 統計資訊（記錄數、總數量、總金額）
+    - 搜尋重置功能
+  - **低庫存預警**：
+    - 主頁面「庫存」按鈕徽章提示（顯示低庫存品項數量）
+    - 庫存管理 Modal 頂部警告提示
+    - 詳細顯示低庫存品項名稱和剩餘數量
+    - 低庫存品項在列表中優先顯示
+  - **架構設計**：
+    - TypeScript 類型定義（Inventory, RestockRecord, LowStockItem）
+    - IndexedDB 持久化（Dexie.js）
+    - Pinia Store 狀態管理
+    - Vue 3 Composition API 組件
+    - Vant 4 UI 組件庫
+  - **測試**：完整功能測試清單（`pos/docs/INVENTORY-TESTING-CHECKLIST.md`）
 
 **快速測試原型**：
 ```bash
@@ -260,6 +306,7 @@ python -m http.server 8000
 - [pos/docs/REFACTORING-SUMMARY.md](pos/docs/REFACTORING-SUMMARY.md) - 狀態管理重構總結
 - [pos/docs/VUE3-MIGRATION-GUIDE.md](pos/docs/VUE3-MIGRATION-GUIDE.md) - Vue 3 遷移指南
 - [pos/docs/DOCS-STRUCTURE.md](pos/docs/DOCS-STRUCTURE.md) - 文件結構說明
+- [pos/docs/INVENTORY-TESTING-CHECKLIST.md](pos/docs/INVENTORY-TESTING-CHECKLIST.md) - 庫存管理測試清單
 
 ## 網站設計系統
 
@@ -788,7 +835,7 @@ function updateCart() {
 - 部署上線（https://hangrou.com.tw）
 
 ### Phase 2：iPad POS 系統 🎨
-**當前狀態：Week 5 結帳功能完成，Vue 3 專案開發中**
+**當前狀態：Week 7 庫存管理完成，Vue 3 專案持續開發中**
 
 **已完成**：
 - ✅ 可操作原型（HTML/CSS/JavaScript）
@@ -833,12 +880,24 @@ function updateCart() {
 - ✅ **狀態管理架構重構**（appState、StateManager、Utils、向後兼容層）
 - ✅ **Vue 3 專案初始化**（Vite + TypeScript + Pinia + Vant 4，2026-02-13）
 - ✅ **UI/UX 優化改進**（訂單明細折疊、批次操作、Modal 滾動優化）
+- ✅ **列印功能完成**（階段 1 - 瀏覽器列印）- Week 6 完成（2026-02-16）
+- ✅ **庫存管理系統完成（Phase 1）**- Week 7 完成（2026-02-17）
+  - 類型定義（Inventory, RestockRecord, LowStockItem）
+  - IndexedDB 資料庫服務（Dexie.js）
+  - InventoryStore（Pinia）
+  - 初始庫存設定組件（InitialStockModal.vue）
+  - 庫存總覽組件（InventoryOverview.vue）
+  - 進貨表單組件（RestockForm.vue）
+  - 進貨歷史組件（RestockHistory.vue）
+  - 庫存管理主 Modal（InventoryModal.vue）
+  - 低庫存預警（徽章提示、詳細提示、視覺標記）
+  - 完整測試清單（INVENTORY-TESTING-CHECKLIST.md）
+  - 整合到主應用（主頁面「📦 庫存」按鈕）
 
 **待開發**：
-- ⏳ Vue 3 組件持續開發（Week 6-8）
+- ⏳ Vue 3 組件持續開發
 - ⏳ 折扣規則管理介面（DiscountRulesModal.vue）
 - ⏳ 報表系統完整實現（ReportsModal.vue）
-- ⏳ IndexedDB 資料庫整合（使用 Dexie.js）
 - ⏳ 列印機整合（ESC/POS 協定，網路列印機）
 - ⏳ 完整測試與效能優化
 
@@ -853,11 +912,21 @@ python -m http.server 8000
 ```
 
 ### Phase 3：庫存管理與進階功能 📦
-- 庫存進貨管理
-- 自動庫存扣減
-- 庫存預警系統
-- 庫存盤點功能
-- 庫存報表
+**當前狀態：Phase 1 完成（2026-02-17）**
+
+**已完成**：
+- ✅ 庫存進貨管理（Phase 1）
+- ✅ 庫存預警系統（Phase 1）
+- ✅ 初始庫存設定（Phase 1）
+- ✅ 進貨歷史查詢（Phase 1）
+
+**待開發**：
+- ⏳ 自動庫存扣減（Phase 2）
+- ⏳ 庫存盤點功能（Phase 2）
+- ⏳ 進貨統計分析（Phase 2）
+- ⏳ 供應商管理（Phase 2）
+- ⏳ 安全庫存自動調整（Phase 3）
+- ⏳ 庫存成本計算（Phase 3）
 
 ### Phase 4：功能擴展 📋
 - 會員系統
@@ -870,9 +939,16 @@ python -m http.server 8000
 
 ---
 
-**最後更新**：2026-02-16
+**最後更新**：2026-02-17
 **維護者**：Claude Code Assistant
-**專案狀態**：多專案管理（網站已營運，POS Week 6 列印完成，Vue 3 開發中）
+**專案狀態**：多專案管理（網站已營運，POS Week 7 庫存管理完成，Vue 3 開發中）
+
+**Week 7 更新重點**（2026-02-17）：
+- ✅ **庫存管理系統完整實現**（Phase 1）
+- ✅ **建立 9 個檔案**（類型、Store、服務、4個組件）
+- ✅ **整合到主應用**（主頁面「📦 庫存」按鈕、徽章提示）
+- ✅ **低庫存預警強化**（視覺標記、詳細提示）
+- ✅ **完整測試清單**（INVENTORY-TESTING-CHECKLIST.md）
 
 **Week 6 更新重點**（2026-02-16）：
 - ✅ **列印功能完整實現**（階段 1 - 瀏覽器列印）
@@ -882,8 +958,6 @@ python -m http.server 8000
 - ✅ **實作訂單重新列印**（ReportsModal 重新列印按鈕）
 - ✅ **列印佇列機制**（失敗訂單批次重印）
 - ✅ **建立測試檢查清單**（功能測試、格式驗證、UX 測試）
-
-**Week 5 更新重點**（2026-02-14）：
 - ✅ **結帳功能完整實現並測試通過**
 - ✅ **修復 7 個關鍵 bug**（結帳流程、訂單生成、折扣顯示）
 - ✅ **新增折扣規則使用次數顯示**（購物車、結帳、訂單明細）

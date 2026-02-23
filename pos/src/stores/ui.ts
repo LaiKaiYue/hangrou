@@ -39,6 +39,21 @@ export const useUiStore = defineStore('ui', () => {
    */
   const discountModalOpen = ref<boolean>(false)
 
+  /**
+   * 庫存管理 Modal 是否開啟
+   */
+  const inventoryModalOpen = ref<boolean>(false)
+
+  /**
+   * 菜單管理 Modal 是否開啟
+   */
+  const menuManagementModalOpen = ref<boolean>(false)
+
+  /**
+   * 新增品項 Modal 是否開啟（快速新增）
+   */
+  const addMenuItemModalOpen = ref<boolean>(false)
+
   // ===== 編輯狀態 =====
 
   /**
@@ -155,6 +170,48 @@ export const useUiStore = defineStore('ui', () => {
   }
 
   /**
+   * 開啟庫存管理 Modal
+   */
+  function openInventoryModal(): void {
+    inventoryModalOpen.value = true
+  }
+
+  /**
+   * 關閉庫存管理 Modal
+   */
+  function closeInventoryModal(): void {
+    inventoryModalOpen.value = false
+  }
+
+  /**
+   * 開啟菜單管理 Modal
+   */
+  function openMenuManagementModal(): void {
+    menuManagementModalOpen.value = true
+  }
+
+  /**
+   * 關閉菜單管理 Modal
+   */
+  function closeMenuManagementModal(): void {
+    menuManagementModalOpen.value = false
+  }
+
+  /**
+   * 開啟新增品項 Modal（快速新增）
+   */
+  function openAddMenuItemModal(): void {
+    addMenuItemModalOpen.value = true
+  }
+
+  /**
+   * 關閉新增品項 Modal（快速新增）
+   */
+  function closeAddMenuItemModal(): void {
+    addMenuItemModalOpen.value = false
+  }
+
+  /**
    * 關閉所有 Modal
    */
   function closeAllModals(): void {
@@ -164,6 +221,9 @@ export const useUiStore = defineStore('ui', () => {
     settingsModalOpen.value = false
     orderDetailModalOpen.value = false
     discountModalOpen.value = false
+    inventoryModalOpen.value = false
+    menuManagementModalOpen.value = false
+    addMenuItemModalOpen.value = false
   }
 
   /**
@@ -218,6 +278,9 @@ export const useUiStore = defineStore('ui', () => {
     settingsModalOpen,
     orderDetailModalOpen,
     discountModalOpen,
+    inventoryModalOpen,
+    menuManagementModalOpen,
+    addMenuItemModalOpen,
     currentEditIndex,
     cartNeedsUpdate,
     pendingCartUpdateFrame,
@@ -237,6 +300,12 @@ export const useUiStore = defineStore('ui', () => {
     closeOrderDetailModal,
     openDiscountModal,
     closeDiscountModal,
+    openInventoryModal,
+    closeInventoryModal,
+    openMenuManagementModal,
+    closeMenuManagementModal,
+    openAddMenuItemModal,
+    closeAddMenuItemModal,
     closeAllModals,
     setCurrentEditIndex,
     markCartNeedsUpdate,

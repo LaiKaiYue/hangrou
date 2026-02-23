@@ -10,6 +10,7 @@ import { usePrinter } from '@/composables/usePrinter'
 import { usePrinterStore } from '@/stores/printer'
 import { showDialog, showToast } from 'vant'
 import { formatCurrency } from '@/utils/formatters'
+import { processOrderStockDeduction } from '@/services/InventoryService'
 import BaseModal from '@/components/common/BaseModal.vue'
 import {
   OrderSummary,
@@ -164,6 +165,15 @@ const completePayment = async (): Promise<void> => {
 
   // 添加訂單到統計
   businessStore.addOrder(order)
+
+  // 【Phase 2 新增】自動扣減庫存
+  try {
+    await processOrderStockDeduction(order)
+  } catch (error) {
+    console.error('庫存扣減失敗：', error)
+    showToast('訂單已完成，但庫存扣減失敗，請檢查庫存日誌')
+    // 不中斷結帳流程
+  }
 
   // 增加訂單計數
   cartStore.incrementOrderCount()

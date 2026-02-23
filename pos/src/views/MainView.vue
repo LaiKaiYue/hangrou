@@ -4,7 +4,7 @@
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useBusinessStore, useUiStore, useSpecStore, useConfigStore } from '@/stores'
+import { useBusinessStore, useUiStore, useSpecStore, useConfigStore, useInventoryStore } from '@/stores'
 import CategoryTabs from '@/components/menu/CategoryTabs.vue'
 import MenuGrid from '@/components/menu/MenuGrid.vue'
 import CartSidebar from '@/components/cart/CartSidebar.vue'
@@ -12,11 +12,15 @@ import SpecModal from '@/components/modals/SpecModal.vue'
 import CheckoutModal from '@/components/modals/CheckoutModal.vue'
 import ReportsModal from '@/components/modals/ReportsModal.vue'
 import SettingsModal from '@/components/modals/SettingsModal.vue'
+import InventoryModal from '@/components/modals/InventoryModal.vue'
+import MenuManagementModal from '@/components/modals/MenuManagementModal.vue'
+import AddMenuItemModal from '@/components/modals/AddMenuItemModal.vue'
 
 const businessStore = useBusinessStore()
 const uiStore = useUiStore()
 const specStore = useSpecStore()
 const configStore = useConfigStore()
+const inventoryStore = useInventoryStore()
 
 // 當前營業日期
 const businessDate = computed(() => businessStore.businessDate)
@@ -29,6 +33,26 @@ const openSettings = (): void => {
 // 打開報表彈窗
 const openReports = (): void => {
   uiStore.openReportModal()
+}
+
+// 打開庫存管理彈窗
+const openInventory = (): void => {
+  uiStore.openInventoryModal()
+}
+
+// 打開菜單管理彈窗
+const openMenuManagement = (): void => {
+  uiStore.openMenuManagementModal()
+}
+
+// 打開快速新增品項彈窗
+const openAddMenuItem = (): void => {
+  uiStore.openAddMenuItemModal()
+}
+
+// 新增品項成功後重新載入菜單
+const handleAddSuccess = async (): Promise<void> => {
+  await configStore.loadMenuItems()
 }
 
 // 處理菜單項點擊
@@ -58,6 +82,16 @@ const handleMenuItemClick = (itemId: number): void => {
         <span class="business-date">營業日期：{{ businessDate }}</span>
       </div>
       <div class="header-right">
+        <van-badge
+          :content="inventoryStore.lowStockCount"
+          :show-zero="false"
+          :max="99"
+          color="#ff9800"
+        >
+          <button class="header-btn" @click="openInventory">📦 庫存</button>
+        </van-badge>
+        <button class="header-btn" @click="openMenuManagement">📋 菜單</button>
+        <button class="header-btn" @click="openAddMenuItem">➕ 新增</button>
         <button class="header-btn" @click="openSettings">⚙️ 設定</button>
         <button class="header-btn" @click="openReports">📊 報表</button>
       </div>
@@ -90,6 +124,18 @@ const handleMenuItemClick = (itemId: number): void => {
 
     <!-- 設定 Modal -->
     <SettingsModal />
+
+    <!-- 庫存管理 Modal -->
+    <InventoryModal />
+
+    <!-- 菜單管理 Modal -->
+    <MenuManagementModal />
+
+    <!-- 快速新增品項 Modal -->
+    <AddMenuItemModal
+      v-model:show="uiStore.addMenuItemModalOpen"
+      @success="handleAddSuccess"
+    />
   </div>
 </template>
 

@@ -1,8 +1,8 @@
 # 夯肉 HANGROU POS 系統規格書
 
-> **版本**：v1.2
-> **最後更新**：2026-02-16
-> **狀態**：Week 6 列印功能完成（瀏覽器列印），Vue 3 專案開發中
+> **版本**：v1.3
+> **最後更新**：2026-02-17
+> **狀態**：Week 7 庫存管理系統完成（Phase 1），Vue 3 專案開發中
 
 ---
 
@@ -123,11 +123,71 @@
 - **歷史帳查詢**（Phase 2）：任意日期/日期範圍查詢
 - **每日結帳條**（Phase 2）：營業統計、銷售明細、匯出功能
 
-#### 4.3 庫存管理系統（Phase 3）
-- **庫存進貨管理**：手動新增進貨數量、記錄供應商
-- **自動庫存扣減**：銷售後自動扣減庫存
-- **庫存預警**：低於安全庫量時提醒
-- **庫存盤點功能**：定期盤點與差異報表
+#### 4.3 庫存管理系統（Phase 3 - Phase 1 已完成 2026-02-17）
+
+**已完成功能（Phase 1）**：
+
+##### 1. 庫存進貨管理
+- ✅ 手動新增進貨數量
+- ✅ 記錄供應商名稱（自由輸入）
+- ✅ 記錄進貨日期
+- ✅ 記錄進貨價格（選填）
+- ✅ 支援 6 種單位：串、瓶、公斤、份、個、盒
+- ✅ 備註欄位（選填）
+- ✅ 進貨後自動更新庫存
+
+##### 2. 初始庫存設定
+- ✅ 首次使用自動彈出設定 Modal
+- ✅ 批量設定所有 14 個品項
+- ✅ 為每個品項選擇單位
+- ✅ 驗證至少一個品項有庫存
+- ✅ 儲存到 IndexedDB 和 Pinia Store
+
+##### 3. 庫存總覽
+- ✅ 統計卡片（總品項、有庫存、低庫存、無庫存）
+- ✅ 顯示所有品項的當前庫存和單位
+- ✅ 低庫存視覺標記（黃色背景、標籤）
+- ✅ 無庫存視覺標記（紅色背景、標籤）
+- ✅ 庫存排序（低庫存優先）
+
+##### 4. 進貨歷史
+- ✅ 進貨記錄列表顯示
+- ✅ 按品項篩選
+- ✅ 按供應商搜尋
+- ✅ 按日期範圍查詢
+- ✅ 進貨統計（記錄數、總數量、總金額）
+- ✅ 重置篩選功能
+
+##### 5. 低庫存預警
+- ✅ 安全庫存設定（Console API：`useInventoryStore().setSafeStock(itemId, safeStock)`）
+- ✅ 低庫存品項自動計算
+- ✅ 主頁面徽章提示（顯示低庫存數量）
+- ✅ Modal 內詳細提示（前 3 個品項）
+- ✅ 視覺標記（黃色背景、「低庫存」標籤）
+
+**待開發功能（Phase 2/3）**：
+
+##### 6. 自動庫存扣減（Phase 2）
+- [ ] 銷售後自動扣減庫存
+- [ ] 根據訂單明細精確扣減
+- [ ] 庫存變更日誌
+
+##### 7. 庫存預警強化（Phase 2）
+- [ ] 缺貨商品標記
+- [ ] 庫存不足時無法點餐
+- [ ] 菜單上即時顯示庫存
+
+##### 8. 庫存盤點功能（Phase 2）
+- [ ] 定期盤點功能
+- [ ] 盤點差異報表
+- [ ] 損耗記錄
+
+##### 9. 庫存報表（Phase 3）
+- [ ] 庫存總覽儀表板
+- [ ] 進銷存報表
+- [ ] 庫存周轉率分析
+- [ ] 滯銷品項識別
+- [ ] 成本分析
 
 ---
 
@@ -350,8 +410,8 @@ const DB_STRUCTURE = {
     { name: 'orders', keyPath: 'id', indexes: ['createdAt', 'orderStatus', 'date'] },
     { name: 'dailyStats', keyPath: 'date', indexes: ['createdAt'] },
     { name: 'discountRules', keyPath: 'id', indexes: ['type', 'itemId', 'categoryId', 'active'] },
-    { name: 'inventory', keyPath: 'id', indexes: ['itemId', 'currentStock'] },
-    { name: 'restockHistory', keyPath: 'id', indexes: ['itemId', 'date'] },
+    { name: 'inventory', keyPath: 'itemId', indexes: ['currentStock', 'lastRestockDate', '*unit'] },
+    { name: 'restockHistory', keyPath: 'id', indexes: ['itemId', 'restockDate', 'supplierName', 'createdAt'] },
     { name: 'dailyCheckout', keyPath: 'date', indexes: ['checkoutTime'] },
     { name: 'settings', keyPath: 'key' }
   ]
@@ -494,6 +554,88 @@ if (times > 1) {
   createdAt: "2026-01-26T23:59:59Z"
 }
 ```
+
+### 庫存資料結構（Phase 1 已實現 - 2026-02-17）
+
+#### 庫存記錄 (Inventory)
+
+```typescript
+{
+  itemId: 1,                      // 品項 ID（與 MenuItem.id 一致，作為主鍵）
+  itemName: "牛五花",             // 品項名稱
+  currentStock: 100,              // 當前庫存數量
+  unit: "串",                     // 庫存單位（"串" | "瓶" | "公斤" | "份" | "個" | "盒"）
+  safeStock: 50,                  // 安全庫存量（選填，用於低庫存預警）
+  lastRestockDate: "2026-02-15",  // 最後進貨日期（選填）
+  createdAt: "2026-02-17T10:00:00Z",  // 建立時間
+  updatedAt: "2026-02-17T14:30:00Z"   // 更新時間
+}
+```
+
+**欄位說明**：
+- `itemId`：主鍵，對應選單品項 ID
+- `unit`：支援 6 種單位，不支援單位換算（YAGNI 原則）
+- `safeStock`：用於低庫存預警，可透過 Console API 設定
+- `lastRestockDate`：最後一次進貨日期，自動更新
+
+#### 進貨記錄 (RestockRecord)
+
+```typescript
+{
+  id: "restock_1708156800000_a3b4",  // 進貨記錄 ID（格式：restock_timestamp_random）
+  itemId: 1,                          // 品項 ID
+  itemName: "牛五花",                 // 品項名稱
+  quantity: 50,                       // 進貨數量
+  unit: "串",                         // 單位
+  supplierName: "XX肉品",             // 供應商名稱（自由輸入）
+  costPrice: 5000,                    // 進貨價格（選填）
+  restockDate: "2026-02-17",          // 進貨日期
+  note: "品質良好",                   // 備註（選填）
+  createdAt: "2026-02-17T14:30:00Z"   // 建立時間
+}
+```
+
+**欄位說明**：
+- `id`：自動生成，格式為 `restock_timestamp_random`
+- `supplierName`：自由輸入，不需預建供應商資料庫（Phase 1 簡化設計）
+- `costPrice`：選填，用於未來成本分析
+- `note`：備註欄位，最多 200 字
+
+#### 低庫存品項 (LowStockItem)
+
+```typescript
+{
+  itemId: 1,                    // 品項 ID
+  itemName: "牛五花",           // 品項名稱
+  currentStock: 30,             // 當前庫存
+  safeStock: 50,                // 安全庫存
+  unit: "串",                   // 單位
+  difference: 20                // 差額（safeStock - currentStock）
+}
+```
+
+**計算邏輯**：
+- 僅當 `safeStock` 有設定且 `currentStock < safeStock` 時才列為低庫存
+- 按 `difference` 降序排序，差額越大優先度越高
+- 主頁面徽章顯示低庫存品項數量
+- Modal 內顯示前 3 個低庫存品項
+
+#### 進貨查詢選項 (RestockQueryOptions)
+
+```typescript
+{
+  itemId?: number,              // 按品項篩選（選填）
+  supplierName?: string,        // 按供應商搜尋（選填）
+  startDate?: string,           // 開始日期（YYYY-MM-DD，選填）
+  endDate?: string              // 結束日期（YYYY-MM-DD，選填）
+}
+```
+
+**查詢邏輯**：
+- 所有參數皆為選填，可組合使用
+- `supplierName` 支援模糊搜尋（包含即可）
+- 日期範圍為閉區間（含 startDate 和 endDate）
+- 結果按 `createdAt` 降序排序（最新記錄優先）
 
 ---
 
@@ -656,15 +798,13 @@ if (times > 1) {
 
 ---
 
-**版本**：v1.2
+**版本**：v1.3
 **建立日期**：2026-02-10
-**最後更新**：2026-02-16
+**最後更新**：2026-02-17
 **維護者**：Claude Code Assistant
 **更新內容**：
-- Week 6 列印功能完整實現（階段 1 - 瀏覽器列印）
-- 建立列印架構（PrinterStore、PrintService、類型定義）
-- 整合自動列印到結帳流程（CheckoutModal）
-- 新增列印設定介面（SettingsModal）
-- 實作訂單重新列印功能（ReportsModal）
-- 實作列印佇列和錯誤處理機制
-- 建立測試檢查清單文件
+- Week 7 庫存管理系統完整實現（Phase 1）
+- 新增庫存管理功能詳細說明（庫存進貨、初始設定、總覽、歷史、預警）
+- 新增庫存資料結構定義（Inventory、RestockRecord、LowStockItem、RestockQueryOptions）
+- 更新 IndexedDB schema（inventory 和 restockHistory 表）
+- 標記 Phase 1 已完成，Phase 2/3 待開發
